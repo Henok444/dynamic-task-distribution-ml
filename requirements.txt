@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.2
+xgboost>=2.0
+joblib>=1.3
+tabulate>=0.9        # DataFrame.to_markdown for the reports
+SQLAlchemy>=2.0      # src/ extraction only
+psycopg2-binary>=2.9 # src/ extraction only
+pytest>=7

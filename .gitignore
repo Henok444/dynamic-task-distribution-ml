@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Private platform data — never committed
+data/
+modeling/data/
+data/**/*.csv
+data/**/*.parquet
+
+# Trained models / artifacts (fit on private data)
+models/*.pkl
+modeling/artifacts/
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
