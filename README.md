@@ -71,6 +71,7 @@ Full tables are in [`modeling/reports/`](modeling/reports/SUMMARY.md). Data-laye
 - **The data is observational and confounded.** Batch size correlates with task and deadline, so P(complete) at a *recommended* size is a counterfactual. For very large batches (n > 100) the model is optimistic: it predicts 0.8–0.9, but only 13.5% of those were actually fully completed.
 - **The completion model's AUC is very high.** In a development ablation (not scripted in this repo), removing all batch-size features moved test AUC only from 0.9918 to 0.9910. The signal comes from deadline length, the worker's prior completion and abandonment rates, and tenure, all known when the batch is assigned. The abandonment model is the complement of completion on labelled batches, so it gives the same ranking.
 - **Review "accuracy" has no ground truth.** It is measured as each reviewer's agreement with the model's expectation. Reviewers who deviate a lot are candidates for QA, not proven to be wrong.
+- **Known bug:** the `days_since_last_submission` feature in the acceptance model is a constant 0, because of a column-name clash in `strictly_before_last_time`. It adds no signal and no leakage. The reported results were produced with it, and `tests/test_asof.py` records the bug as an expected failure.
 - Payments assume 1 credit = 1 ETB.
 
 ## How to run
